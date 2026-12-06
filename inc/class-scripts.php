@@ -25,8 +25,8 @@ final class Scripts {
 	 * @param WP_Scripts $scripts
 	 */
 	public function wp_default_scripts( &$scripts ): void {
-		$data = $scripts->query( 'jquery' );
-		if ( is_object( $data ) ) {
+		$data = $scripts->registered['jquery'] ?? null;
+		if ( null !== $data ) {
 			$data->deps = array_diff( $data->deps, array( 'jquery-migrate' ) );
 		}
 	}
